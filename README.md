@@ -6,7 +6,7 @@
 | 配置项         | 内容                                     |
 | ----------- | -------------------------------------- |
 | 私有 Specs 地址 | `https://github.com/MobClub/Specs.git` |
-| 本地仓库名称      | `Specs`                                |
+| 本地仓库名称      | `MobSDK_Specs`                                |
 | 默认分支        | `main`                                 |
 | 公共 Specs 地址 | `https://cdn.cocoapods.org/`           |
 
@@ -31,8 +31,8 @@ pod repo list
 在项目的 `Podfile` 中添加私有 Specs 地址，并保留 CocoaPods 公共源（如需使用公共组件）：
 
 ```ruby
-source 'https://cdn.cocoapods.org/'
 source 'https://github.com/MobClub/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
 platform :ios, '13.0'
 
@@ -88,7 +88,21 @@ pod update mob_sharesdk
 | `pod repo remove MobSDK_Specs` | 移除本地私有 Specs 源，不删除远程仓库        |
 
 
-## 4. 参考文档
+## 4. 组件与目录规范
+
+Specs 目录采用 `Pod 名称/版本号/Pod 名称.podspec`，目录名称分别与 podspec 的 `s.name`、`s.version` 保持一致。
+
+| Pod 名称 | 当前版本 | Podspec 路径 |
+| --- | --- | --- |
+| `mob_sharesdk` | `4.4.52` | `mob_sharesdk/4.4.52/mob_sharesdk.podspec` |
+| `MOBFoundation` | `20261010` | `MOBFoundation/20261010/MOBFoundation.podspec` |
+| `FlyVerifyCSDK` | `1.0.40` | `FlyVerifyCSDK/1.0.40/FlyVerifyCSDK.podspec` |
+
+依赖关系为 `mob_sharesdk → MOBFoundation → FlyVerifyCSDK`，安装 ShareSDK 时会自动解析这两个依赖，无需重复声明。当前两个基础库要求 iOS 12.0，因此使用上述依赖组合的项目最低应配置 iOS 12.0。
+
+下载 ZIP 文件名中的日期是资源包标识，不决定 Pod 版本；例如 FlyVerifyCSDK 的下载文件包含 `20261010`，其 Pod 版本仍以 `s.version = "1.0.40"` 为准。
+
+## 5. 参考文档
 
 - [CocoaPods - Private Pods](https://guides.cocoapods.org/making/private-cocoapods.html)
 - [CocoaPods - Podfile Syntax](https://guides.cocoapods.org/syntax/podfile.html)
