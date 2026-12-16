@@ -6,7 +6,7 @@
 | 配置项         | 内容                                     |
 | ----------- | -------------------------------------- |
 | 私有 Specs 地址 | `https://github.com/MobClub/Specs.git` |
-| 本地仓库名称      | `MobSDK_Specs`                                |
+| 本地仓库名称      | `Specs`                                |
 | 默认分支        | `main`                                 |
 | 公共 Specs 地址 | `https://cdn.cocoapods.org/`           |
 
@@ -17,7 +17,7 @@
 首次使用时，在终端执行：
 
 ```bash
-pod repo add MobSDK_Specs https://github.com/MobClub/Specs.git
+pod repo add Specs https://github.com/MobClub/Specs.git
 ```
 
 查看本地已配置的 Specs 仓库：
@@ -60,7 +60,7 @@ pod install
 如本地 Specs 索引尚未包含所需版本：
 
 ```bash
-pod repo update MobSDK_Specs
+pod repo update Specs
 pod install
 ```
 
@@ -81,11 +81,11 @@ pod update mob_sharesdk
 | 命令                             | 说明                            |
 | ------------------------------ | ----------------------------- |
 | `pod repo list`                | 查看本地 Specs 源                  |
-| `pod repo update MobSDK_Specs` | 更新私有 Specs 索引                 |
+| `pod repo update Specs` | 更新私有 Specs 索引                 |
 | `pod install`                  | 按 Podfile 和 Podfile.lock 安装依赖 |
 | `pod install --repo-update`    | 更新 Specs 索引后安装依赖              |
 | `pod update mob_sharesdk`      | 更新指定组件                        |
-| `pod repo remove MobSDK_Specs` | 移除本地私有 Specs 源，不删除远程仓库        |
+| `pod repo remove Specs` | 移除本地私有 Specs 源，不删除远程仓库        |
 
 
 ## 4. 组件与目录规范
